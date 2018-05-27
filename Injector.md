@@ -22,3 +22,6 @@ We handle dependency cycling by checking by firstly populate the dependency tree
 </p>
 <img src="https://i.imgur.com/SoS2VKl.png" width="628">
 <img src="https://i.imgur.com/RHKrWSe.png" width="628">
+
+### Threads & destroying components
+When a application closes, the thread would be left dangling which would also make the GC (Garbage Collector) ignore objects who exist within said thread. To properly destroy such objects, reflection is used on every component to check for a close method. A interface is used to ensure its validity (see interface Closer). When the ServiceContext closes, every service/client with the close method, is invoked.
