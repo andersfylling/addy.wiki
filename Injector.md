@@ -8,3 +8,17 @@ Therefore the Injector has 4 main responsibilities:
 
 In the image below see we how the the InjectorManager executes these responsibilities. Note that the dection of cycling and missing dependencies happens automatically when we initiate the components.
 ![](https://i.imgur.com/ixH9DsQ.png)
+
+### Dependency tree
+<p>
+We load each and every @GameComponent into our Injector and mark parameters in the @GameDepWire constructor as dependencies. To ensure we are aware of which dependencies we require on a depth N basis, we iterate the dependencies and add in whatever dependencies those require. Afterwards using a slow sorting algoritm we reposition the GameComponents in the stack based on dependencies, such that no GameComponent above N can be a dependency of N. Meaning the bottom entry will have the most dependencies.
+</p>
+<img src="https://i.imgur.com/FZw3Fqo.png" width="628">
+<p>
+The sorting algoritm goes each component and ensures that none of the dependencies can exist below it. When such a dependency B is found the component A is stored in a temporary, while we move all the components between A and including B up one index, and set A to B's previous position. The stack is then marked as dirty, and we rerun the same logic to ensure it didn't cause any issues for other game components.
+</p>
+<p>
+We handle dependency cycling by checking by firstly populate the dependency tree for a single component A and then check if any of those components reference the same memory space as component A. If so we trigger a panic to let the develop know what happened. The following pictures demonstrates simple cycling dependencies at depth 1.
+</p>
+<img src="https://i.imgur.com/SoS2VKl.png" width="628">
+<img src="https://i.imgur.com/RHKrWSe.png" width="628">
