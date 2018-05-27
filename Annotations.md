@@ -2,7 +2,7 @@ Currently there are five different annotations. Each has it designated rules, wh
 
 #### @Service & @ServiceLinker
 <p>
-As mentioned above in the first section (Dependency Injection), we can not rely on package scanning or else we risk losing support for android SDK version 25. To deal with this we specify all the existing config classes that has the @GameConfiguration annotation. 
+As mentioned above in the first section (Dependency Injection), we can not rely on package scanning or else we risk losing support for android SDK version 25. To deal with this we specify all the existing config classes that has the @Configuration annotation. 
 </p>
 <img src="https://i.imgur.com/KKhzsjo.png" width="628">
 
