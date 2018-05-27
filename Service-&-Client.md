@@ -5,3 +5,6 @@ It is important to understand that if you instantiate a service/client on your o
 ### Service
 Are identified by the @Service annotation on their class. Services can also be instantiated by creating a method in a @Configuration class, and supply the @Service annotation. It's more work, as you need to define the construction and potentially duplicate parameters for injection, which can be done automatically. But you can use more of a Service Locator pattern if you inject the ServiceContext into the method and directly ask for the dependencies instead. However, that makes no sense since you are already using DI to get the ServiceContext. However, the ServiceContext does let you inject new services and using a method to define construction you have more flexibility (see image below). The benefit is that you're constructor doesn't need to be affected.
 ![](https://i.imgur.com/gsb9Hz4.png)
+
+### Client
+A client is essentially the same as the service. However, if you have lot of objects you can see a speed improvement on the startup phase by giving it the @Client annotation. But this removes the possibility of the object being a dependency. If another service/client depends on the object, you must not supply the @Client annotation.
