@@ -18,7 +18,7 @@ We load each and every @Service into our Injector and mark parameters in the @De
 The sorting algoritm goes through each component entry in the stack, and ensures that none of its dependencies exist below it. When such a dependency B is found, the component A is stored in a temporary variable, while we move all the components between A and including dependency B up by one index. Then place service A to B's previous position. The stack is then marked as dirty, and we rerun the same logic to ensure it didn't cause any new issues for other services.
 </p>
 <p>
-We handle dependency cycling by checking by firstly populate the dependency tree for a single component A and then check if any of those components reference the same memory space as component A. If so we trigger a panic to let the develop know what happened. The following pictures demonstrates simple cycling dependencies at depth 1.
+We handle dependency cycling by checking by firstly populate the dependency tree for a single component A and then check if any of those components reference the same memory space as component A. If so we trigger a panic to let the develop know what happened. The following pictures demonstrates a simple cyclic dependency panic.
 </p>
 <img src="https://i.imgur.com/SoS2VKl.png" width="628">
 <img src="https://i.imgur.com/RHKrWSe.png" width="628">
