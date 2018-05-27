@@ -1,8 +1,8 @@
-Currently we have five different components for specific scenarios. Each one has designated rules which must be followed to avoid, well horror, as well as recomendations to avoid dependency cycling.
+Currently there are five different annotations. Each has it designated rules, which must be followed to avoid, well horror, and dependency cycling.
 
-#### @GameConfiguration & @GameComponents
+#### @Service & @ServiceLinker
 <p>
-As mentioned above in the first section (Dependency Injection), we can not rely on package scanning or else we risk loosing support for our targed SDK version 25. To deal with this we specify all the existing config classes that has the @GameConfiguration annotation. 
+As mentioned above in the first section (Dependency Injection), we can not rely on package scanning or else we risk losing support for android SDK version 25. To deal with this we specify all the existing config classes that has the @GameConfiguration annotation. 
 </p>
 <img src="https://i.imgur.com/KKhzsjo.png" width="628">
 
