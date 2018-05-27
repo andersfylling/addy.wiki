@@ -5,6 +5,7 @@ The context class, ServiceContext, exists as a service and can be injected by an
 
 The ServiceContext provides several different interfaces, who are separated by a feature:
  - **ServiceGetter**: get a service (including foreach without annotation filter)
+ - **AssuredServiceGetter**: crash teh program if a service was not found
  - **ServiceSetter**: insert a service (overrides existing service with the same name)
  - **AnnotationGetter**: get services, filtered by an annotation (this includes foreach with annotation filter)
  - _Closer_: which can be called to close all existing services (excluding those overwritten by insert)
