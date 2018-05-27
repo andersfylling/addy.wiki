@@ -1,6 +1,6 @@
 Currently there are five different annotations. Each has it designated rules, which must be followed to avoid, well horror, and dependency cycling.
 
-#### @Service & @ServiceLinker
+#### @Configuration & @ServiceLinker
 <p>
 As mentioned above in the first section (Dependency Injection), we can not rely on package scanning or else we risk losing support for android SDK version 25. To deal with this we specify all the existing config classes that has the @Configuration annotation. 
 </p>
