@@ -16,7 +16,7 @@ Doing so we leave parameter definition and other dependency to the class itself,
 </p>
 
 <p>
-A class with the @Configuration can also define @Services, as well as manipulate already initialized @GameComponent's at runtime. Using @GameComponent for a method can be especially useful if we need to manipulate constructor parameters before initialization. And by adding @DepWire to a method, we can manipulate one or several @Service instances after initialization.
+A class with the @Configuration can also define @Services, as well as manipulate already initialized @Services at runtime. Using @Service for a method can be especially useful if we need to manipulate constructor parameters before initialization. And by adding @DepWire to a method, we can manipulate one or several @Service instances after initialization.
 </p>
 <img src="https://i.imgur.com/oGaM4ki.png" width="550">
 <img src="https://i.imgur.com/uVVDSec.png" width="460">
