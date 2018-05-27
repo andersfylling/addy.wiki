@@ -7,7 +7,7 @@ As mentioned above in the first section (Dependency Injection), we can not rely 
 <img src="https://i.imgur.com/KKhzsjo.png" width="628">
 
 <p></p>
-<img src="https://i.imgur.com/fwerl4n.png" align="left" width="340">
+<img src="https://i.imgur.com/3ZfZO7O.png" align="left" width="340">
 <p>
 The annotation @GameComponents takes an array of Class parameters. Each must be a class with the @GameComponent annotation otherwise it's ignored by the injector.
 </p>
