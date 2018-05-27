@@ -3,6 +3,9 @@ When you give away the control of objects to the Injector it's more or less impo
 The context class, ServiceContext, exists as a service and can be injected by any means. In one of our projects, we wrote a manager class which handles all classes containing a @GameLogic annotation. Thanks to the ServiceContext we can easily go through each service, filtered by a specific class annotation (see image below).
 ![](https://i.imgur.com/3pwPZGr.png)
 
+ServiceContext can also be accessed from the InjectorManager (which simplifies initialization of the Injector). In the following example, `this.gameSession` is a `InjectorManager`, I extract the ServiceContext after all services has been loaded and initiated correctly (see image below).
+![](https://i.imgur.com/qtOajQW.png)
+
 The ServiceContext provides several different interfaces, who are separated by a feature:
  - **ServiceGetter**: get a service (including foreach without annotation filter)
  - **AssuredServiceGetter**: crash the program if a service was not found
