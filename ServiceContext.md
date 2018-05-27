@@ -1,0 +1,4 @@
+When you give away the control of objects to the Injector it's more or less impossible to retrieve instances without implementing a singleton design, which ruins the point of using DI in the first place. As such a context class is included which lets you insert and extract instances based on their service name.
+
+The context class, ServiceContext, exists as a service and can be injected by any means. In one of our projects, we wrote a manager class which handles all classes containing a @GameLogic annotation. Thanks to the ServiceContext we can easily go through each service, filtered by a specific class annotation (see image below).
+![](https://i.imgur.com/3pwPZGr.png)
