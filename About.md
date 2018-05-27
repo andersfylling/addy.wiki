@@ -1,5 +1,5 @@
 To easier maintain personal project in the long run, I wrote a my own DI (Dependency Injection) system, for fun. As some of the projects are written in android, especially below Android SDK 25, the use of @Inject annotations on service parameters is a requirement. 
 
 This does mean that package scanning is not currently supported by this library, for both Android >=SDK26 and Java8. As such you must manually link each service using the @ServiceLinker annotation, and supplying class constants.
-![](https://i.imgur.com/738LHka)
-![](https://i.imgur.com/3ZfZO7O)
+![](https://i.imgur.com/738LHka.png)
+![](https://i.imgur.com/3ZfZO7O.png)
